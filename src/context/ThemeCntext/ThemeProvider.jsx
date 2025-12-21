@@ -15,35 +15,109 @@ export default function ThemeContextProvider({ children }) {
     return createTheme({
       palette: {
         mode,
-
         ...(mode === "light"
           ? {
-              primary: { main: "#1976d2" },
-              secondary: { main: "#ff4081" },
+              // Premium Light Mode
+              primary: {
+                main: "#2563eb", // Modern vibrant blue
+                light: "#60a5fa",
+                dark: "#1e40af",
+                contrastText: "#ffffff",
+              },
+              secondary: {
+                main: "#f50057", // Sharp pink accent
+              },
               background: {
-                default: "#f5f5f5",
+                default: "#f8fafc", // Cool light gray
                 paper: "#ffffff",
               },
               text: {
-                primary: "#000000ff",
-                secondary: "#444444",
+                primary: "#1e293b", // Slate 800
+                secondary: "#64748b", // Slate 500
               },
             }
           : {
-              primary: { main: "#90caf9" },
-              secondary: { main: "#f48fb1" },
+              // Premium Dark Mode
+              primary: {
+                main: "#3b82f6",
+                light: "#60a5fa",
+                dark: "#2563eb",
+                contrastText: "#ffffff",
+              },
+              secondary: {
+                main: "#f48fb1",
+              },
               background: {
-                default: "#121212",
-                paper: "#1e1e1e",
+                default: "#0f172a", // Slate 900
+                paper: "#1e293b", // Slate 800
               },
               text: {
-                primary: "#ffffffff",
-                secondary: "#bbbbbb",
-              },
-              success: {
-                main: "#90caf9",
+                primary: "#f1f5f9", // Slate 100
+                secondary: "#94a3b8", // Slate 400
               },
             }),
+      },
+      typography: {
+        fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+        h1: { fontWeight: 700 },
+        h2: { fontWeight: 700 },
+        h3: { fontWeight: 600 },
+        h4: { fontWeight: 600 },
+        h5: { fontWeight: 600 },
+        h6: { fontWeight: 600 },
+        button: { textTransform: "none", fontWeight: 600 },
+      },
+      shape: {
+        borderRadius: 12,
+      },
+      components: {
+        MuiButton: {
+          styleOverrides: {
+            root: {
+              borderRadius: "8px",
+              padding: "8px 24px",
+              boxShadow: "none",
+              "&:hover": {
+                boxShadow: "0px 4px 12px rgba(0,0,0,0.1)",
+              },
+            },
+            containedSizeLarge: {
+                padding: "12px 28px",
+            }
+          },
+        },
+        MuiPaper: {
+          styleOverrides: {
+            root: {
+              backgroundImage: "none", // Remove default gradient overlay in dark mode
+            },
+            rounded: {
+                borderRadius: "16px",
+            }
+          },
+        },
+        MuiTextField: {
+            styleOverrides: {
+                root: {
+                    "& .MuiOutlinedInput-root": {
+                        borderRadius: "12px",
+                    }
+                }
+            }
+        },
+        MuiAccordion: {
+            styleOverrides: {
+                root: {
+                    borderRadius: "12px",
+                    "&:before": {
+                        display: "none",
+                    },
+                    "&.Mui-expanded": {
+                        margin: "16px 0",
+                    }
+                }
+            }
+        }
       },
     });
   }, [mode]);
